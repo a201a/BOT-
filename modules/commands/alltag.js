@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.4",
 	hasPermssion: 1,
 	credits: "Mirai Team",
-	description: "tag toàn bộ thành viên",
+	description: "الإشارة إلى جميع أعضاء المجموعة في رسالة واحدة",
 	commandCategory: "system",
-	usages: "[Text]",
+	usages: "[النص المراد إرساله مع الإشارة]",
 	cooldowns: 80
 };
 
