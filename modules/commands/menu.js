@@ -3,7 +3,7 @@ module.exports.config = {
     version: "1.0.3",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "List available commands by category",
+    description: "عرض الأوامر مرتبة حسب الأقسام، مع إمكانية معرفة طريقة استخدام أمر محدد.",
     commandCategory: "system",
     usages: "[command name]",
     cooldowns: 5,
