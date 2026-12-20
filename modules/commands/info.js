@@ -4,7 +4,7 @@ module.exports.config = {
     hasPermssion: 0,
     credits: "HungCho",
     description: "",
-    commandCategory: "Thông tin",
+    commandCategory: "Information",
     usages: "",
     cooldowns: 3,
     dependencies: {
@@ -19,7 +19,7 @@ module.exports.run = async({api,event,args}) => {
 	const request = global.nodemodule["request"];
     const threadSetting = global.data.threadData.get(parseInt(event.threadID)) || {};
     const prefix = (threadSetting.hasOwnProperty("PREFIX")) ? threadSetting.PREFIX : global.config.PREFIX;
-     if (args.length == 0) return api.sendMessage(`Bạn có thể dùng:\n\n${prefix}${this.config.name} user => nó sẽ lấy thông tin của chính bạn.\n\n${prefix}${this.config.name} user @[Tag] => nó sẽ lấy thông tin người bạn tag.\n\n${prefix}${this.config.name} box => nó sẽ lấy thông tin box của bạn (số thành viên, djt nhau,...)\n\n${prefix}${this.config.name} user box [uid || tid]`, event.threadID, event.messageID);
+     if (args.length == 0) return api.sendMessage(`Available options:\n\n${prefix}${this.config.name} user => shows your own profile information.\n\n${prefix}${this.config.name} user @[Tag] => shows information about the mentioned user.\n\n${prefix}${this.config.name} box => shows information about the current group (members, admins, and more).\n\n${prefix}${this.config.name} user box [uid || tid]`, event.threadID, event.messageID);
     if (args[0] == "box") {
            if(args[1]){ let threadInfo = await api.getThreadInfo(args[1]);
            let imgg = threadInfo.imageSrc;
@@ -33,9 +33,9 @@ module.exports.run = async({api,event,args}) => {
              var nam = gendernam.length;
              var nu = gendernu.length;
              let sex = threadInfo.approvalMode;
-       var pd = sex == false ? "tắt" : sex == true ? "bật" : "Kh";
-       if(!imgg) api.sendMessage(`👀 Tên nhóm: ${threadInfo.threadName}\n🐧 TID: ${args[1]}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Thông tin: \n» ${threadInfo.participantIDs.length} thành viên và ${threadInfo.adminIDs.length} quản trị viên.\n» Gồm ${nam} nam và ${nu} nữ.\n» Tổng số tin nhắn: ${threadInfo.messageCount}.`,event.threadID,event.messageID);
-        else var callback = () => api.sendMessage({body:`👀 Tên nhóm: ${threadInfo.threadName}\n🐧 TID: ${args[1]}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Thông tin: \n» ${threadInfo.participantIDs.length} thành viên và ${threadInfo.adminIDs.length} quản trị viên.\n» Gồm ${nam} nam và ${nu} nữ.\n» Tổng số tin nhắn: ${threadInfo.messageCount}.`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"), event.messageID); 
+       var pd = sex == false ? "Disabled" : sex == true ? "Enabled" : "Unknown";
+       if(!imgg) api.sendMessage(`👀 Tên nhóm: ${threadInfo.threadMalee}\n🐧 TID: ${args[1]}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Information: \n» ${threadInfo.participantIDs.length} members and ${threadInfo.adminIDs.length} admins.\n» Gender breakdown: ${nam} male and ${nu} female.\n» Total messages: ${threadInfo.messageCount}.`,event.threadID,event.messageID);
+        else var callback = () => api.sendMessage({body:`👀 Tên nhóm: ${threadInfo.threadMalee}\n🐧 TID: ${args[1]}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Information: \n» ${threadInfo.participantIDs.length} members and ${threadInfo.adminIDs.length} admins.\n» Gender breakdown: ${nam} male and ${nu} female.\n» Total messages: ${threadInfo.messageCount}.`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"), event.messageID); 
       return request(encodeURI(`${threadInfo.imageSrc}`)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
       
       }
@@ -52,9 +52,9 @@ module.exports.run = async({api,event,args}) => {
              var nam = gendernam.length;
              var nu = gendernu.length;
              let sex = threadInfo.approvalMode;
-       var pd = sex == false ? "tắt" : sex == true ? "bật" : "Kh";
-          if(!img) api.sendMessage(`👀 Tên nhóm: ${threadInfo.threadName}\n🐧 TID: ${event.threadID}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Thông tin: \n» ${threadInfo.participantIDs.length} thành viên và ${threadInfo.adminIDs.length} quản trị viên.\n» Gồm ${nam} nam và ${nu} nữ.\n» Tổng số tin nhắn: ${threadInfo.messageCount}.`,event.threadID,event.messageID)
-          else  var callback = () => api.sendMessage({body:`👀 Tên nhóm: ${threadInfo.threadName}\n🐧 TID: ${event.threadID}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Thông tin: \n» ${threadInfo.participantIDs.length} thành viên và ${threadInfo.adminIDs.length} quản trị viên.\n» Gồm ${nam} nam và ${nu} nữ.\n» Tổng số tin nhắn: ${threadInfo.messageCount}.`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"), event.messageID);   
+       var pd = sex == false ? "Disabled" : sex == true ? "Enabled" : "Unknown";
+          if(!img) api.sendMessage(`👀 Tên nhóm: ${threadInfo.threadMalee}\n🐧 TID: ${event.threadID}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Information: \n» ${threadInfo.participantIDs.length} members and ${threadInfo.adminIDs.length} admins.\n» Gender breakdown: ${nam} male and ${nu} female.\n» Total messages: ${threadInfo.messageCount}.`,event.threadID,event.messageID)
+          else  var callback = () => api.sendMessage({body:`👀 Tên nhóm: ${threadInfo.threadMalee}\n🐧 TID: ${event.threadID}\n🦋 Phê duyệt: ${pd}\n🐤 Emoji: ${threadInfo.emoji}\n☺️ Information: \n» ${threadInfo.participantIDs.length} members and ${threadInfo.adminIDs.length} admins.\n» Gender breakdown: ${nam} male and ${nu} female.\n» Total messages: ${threadInfo.messageCount}.`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"), event.messageID);   
       return request(encodeURI(`${threadInfo.imageSrc}`)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
     
       };
@@ -65,12 +65,12 @@ if (args[0] == "user") {
     else id = event.senderID;
     let data = await api.getUserInfo(id);
     let url = data[id].profileUrl;
-    let b = data[id].isFriend == false ? "không !" : data[id].isFriend == true ? "có !" : "Đéo";
+    let b = data[id].isFriend == false ? "No" : data[id].isFriend == true ? "Yes" : "Unknown";
     let sn = data[id].vanity;
     let name = await data[id].name;
     var sex = await data[id].gender;
-    var gender = sex == 2 ? "Nam" : sex == 1 ? "Nữ" : "Trần Đức Bo";
-    var callback = () => api.sendMessage({body:`😚Tên: ${name}` + `\n🏝URL cá nhân: ${url}` + `\n💦Tên người dùng: ${sn}\n🐧UID: ${id}\n🦋Giới tính: ${gender}\n❄️Kết bạn bot: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID); 
+    var gender = sex == 2 ? "Male" : sex == 1 ? "Female" : "Unknown";
+    var callback = () => api.sendMessage({body:`😚Malee: ${name}` + `\n🏝Profile URL: ${url}` + `\n💦Username: ${sn}\n🐧UID: ${id}\n🦋Gender: ${gender}\n❄️Bot friendship: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID); 
        return request(encodeURI(`https://graph.facebook.com/${id}/picture?height=720&width=720&access_token=170440784240186|bc82258eaaf93ee5b9f577a8d401bfc9`)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
    }
     else {
@@ -79,23 +79,23 @@ if (args[0] == "user") {
     var mentions = Object.keys(event.mentions)
     let data = await api.getUserInfo(mentions);
     let url = data[mentions].profileUrl;
-    let b = data[mentions].isFriend == false ? "không !" : data[mentions].isFriend == true ? "có !" : "Đéo";
+    let b = data[mentions].isFriend == false ? "No" : data[mentions].isFriend == true ? "Yes" : "Unknown";
     let sn = data[mentions].vanity;
     let name = await data[mentions].name;
     var sex = await data[mentions].gender;
-    var gender = sex == 2 ? "Nam" : sex == 1 ? "Nữ" : "Trần Đức Bo";
-    var callback = () => api.sendMessage({body:`😚Tên: ${name}` + `\n🏝URL cá nhân: ${url}` + `\n💦Tên người dùng: ${sn}\n🐧UID: ${mentions}\n🦋Giới tính: ${gender}\n❄️Kết bạn bot: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID);   
+    var gender = sex == 2 ? "Male" : sex == 1 ? "Female" : "Unknown";
+    var callback = () => api.sendMessage({body:`😚Malee: ${name}` + `\n🏝Profile URL: ${url}` + `\n💦Username: ${sn}\n🐧UID: ${mentions}\n🦋Gender: ${gender}\n❄️Bot friendship: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID);   
        return request(encodeURI(`https://graph.facebook.com/${mentions}/picture?height=720&width=720&access_token=170440784240186|bc82258eaaf93ee5b9f577a8d401bfc9`)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
     }
     else {
     let data = await api.getUserInfo(args[1]);
     let url = data[args[1]].profileUrl;
-    let b = data[args[1]].isFriend == false ? "không !" : data[args[1]].isFriend == true ? "có !" : "Đéo";
+    let b = data[args[1]].isFriend == false ? "No" : data[args[1]].isFriend == true ? "Yes" : "Unknown";
     let sn = data[args[1]].vanity;
     let name = await data[args[1]].name;
     var sex = await data[args[1]].gender;
-    var gender = sex == 2 ? "Nam" : sex == 1 ? "Nữ" : "Trần Đức Bo";
-    var callback = () => api.sendMessage({body:`😚Tên: ${name}` + `\n🏝URL cá nhân: ${url}` + `\n💦Tên người dùng: ${sn}\n🐧UID: ${args[1]}\n🦋Giới tính: ${gender}\n❄️Kết bạn bot: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID);   
+    var gender = sex == 2 ? "Male" : sex == 1 ? "Female" : "Unknown";
+    var callback = () => api.sendMessage({body:`😚Malee: ${name}` + `\n🏝Profile URL: ${url}` + `\n💦Username: ${sn}\n🐧UID: ${args[1]}\n🦋Gender: ${gender}\n❄️Bot friendship: ${b}`,attachment: fs.createReadStream(__dirname + "/cache/1.png")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"),event.messageID);   
        return request(encodeURI(`https://graph.facebook.com/${args[1]}/picture?height=720&width=720&access_token=170440784240186|bc82258eaaf93ee5b9f577a8d401bfc9`)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
     }
      }
