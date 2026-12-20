@@ -4,9 +4,9 @@ module.exports.config = {
     version: "1.0.1",
 	hasPermssion: 0,
 	credits: "VanHung - Fixed by LTD", 
-	description: "no prefix",
+	description: "إرسال مقطع فيديو عند كتابة كلمة acv",
 	commandCategory: "Không cần dấu lệnh",
-	usages: "Anh đã từng cố gắng",
+	usages: "اكتب acv لإرسال المقطع تلقائياً",
     cooldowns: 5, 
 };
 
