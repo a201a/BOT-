@@ -3,7 +3,7 @@ module.exports.config = {
 	version: "1.0.1",
 	hasPermssion: 0,
 	credits: "NTKhang",
-	description: "Đưa ra ngẫu nhiên cho bạn 1 lời khuyên",
+	description: "عرض نصيحة عشوائية",
 	commandCategory: "game",
 	usages: "advice",
 	cooldowns: 5,
