@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.0",
 	hasPermssion: 0,
 	credits: "VanHung",
-	description: "8ball",
+	description: "إرسال صورة كرة البلياردو السحرية",
 	commandCategory: "Hình ảnh",
-	usages: "boy",
+	usages: "بدون مدخلات",
 	cooldowns: 5
 };
 module.exports.run = async ({ api, event }) => {
