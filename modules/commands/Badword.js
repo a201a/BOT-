@@ -3,9 +3,9 @@ module.exports.config = {
     version: "1.0.5",
     hasPermssion: 0,
     credits: "Zyros + HelyT - Đông Fix",
-    description: "",
+    description: "إدارة قائمة الكلمات المحظورة وإضافتها أو حذفها أو عرضها",
     commandCategory: "system",
-    usages: "add [từ ngữ]",
+    usages: "add [الكلمة] أو del [الكلمة] أو list",
     cooldowns: 5,
     dependencies: {
         "fs-extra": "",
