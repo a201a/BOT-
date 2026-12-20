@@ -3,9 +3,9 @@ module.exports.config = {
 	version: "1.0.2",
 	hasPermssion: 0,
 	credits: "Mirai Team",
-	description: "Random lấy ảnh anime! (Safe For Work)",
+	description: "عرض صورة أنمي عشوائية مع إمكانية تحديد الوسم المطلوب (محتوى آمن)",
 	commandCategory: "Hình ảnh",
-	usages: "[tag]",
+	usages: "[الوسم]",
     cooldowns: 5,
 	dependencies: {
         "request": "",
