@@ -3,8 +3,9 @@ module.exports.config = {
     version: "1.0.0",
     hasPermssion: 0,
     credits: "DuyVuong",
-    description: "máy tính tuổi cho bạn",
+    description: "حساب العمر اعتماداً على تاريخ الميلاد",
     commandCategory: "game",
+    usages: "يوم/شهر/سنة (مثال: 19/01/2004)",
     cooldowns: 5
 };
 
