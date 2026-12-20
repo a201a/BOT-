@@ -3,7 +3,7 @@ module.exports.config = {
     version: "1.0.3",
     hasPermssion: 0,
     credits: "Mirai Team",
-    description: "Show available commands and usage instructions",
+    description: "عرض قائمة الأوامر المتاحة، أو عرض شرح وطريقة استخدام أمر محدد.",
     commandCategory: "system",
     usages: "[command name | page number]",
     cooldowns: 5,
